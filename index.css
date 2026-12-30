@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #00aaff;
+  --color-primary-dark: #0088cc;
+  --color-background-light: #f5f7f8;
+  --color-background-dark: #0f1c23;
+  --color-surface-dark: #162329;
+  --color-border-dark: #27343a;
+  --color-accent-green: #0bda57;
+  --color-accent-red: #ff4d4d;
+  --color-success: #22c55e;
+  --color-danger: #ef4444;
+  --color-text-secondary: #9ab0bc;
+
+  --font-family-display: "Space Grotesk", sans-serif;
+  --font-family-body: "Noto Sans", sans-serif;
+
+  --shadow-neon: 0 0 15px rgba(0, 170, 255, 0.3);
+  --shadow-neon-strong: 0 0 25px rgba(0, 170, 255, 0.5);
+  --shadow-glow: 0 0 20px -5px rgba(0, 170, 255, 0.3);
+}
+
+body {
+    font-family: "Space Grotesk", sans-serif;
+    background-color: #0f1c23;
+    margin: 0;
+    padding: 0;
+}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #0f1c23; }
+::-webkit-scrollbar-thumb { background: #27343a; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #394c56; }
+
+.glass-panel {
+    background: rgba(15, 22, 25, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.scan-line {
+    width: 100%;
+    height: 2px;
+    background: rgba(0, 170, 255, 0.5);
+    box-shadow: 0 0 4px #00aaff;
+    animation: scan 3s linear infinite;
+}
+@keyframes scan {
+    0% { top: 0%; opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+}
+@keyframes pulse-red {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+.animate-pulse-red {
+    animation: pulse-red 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 20px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-smoothing: antialiased;
+}
+
+.md\:text-\[9px\] {
+    @media (width >= 48rem) {
+        font-size: 9px;
+        padding: calc(var(--spacing));
+    }
+}
+
+/* Sidebar fixed positioning */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 250px; /* Adjust width as needed */
+  background-color: var(--color-surface-dark);
+  z-index: 100;
+}
+
+/* Ensure content does not overlap with the fixed sidebar */
+.main-content {
+  margin-left: 250px; /* Match sidebar width */
+}

@@ -1,0 +1,9 @@
+# Python requirements for backend/AI features
+flask
+flask-cors
+pillow
+numpy
+torch
+torchvision
+pymongo
+ultralytics
