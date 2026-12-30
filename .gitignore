@@ -48,3 +48,6 @@ __pycache__/
 
 # Personal documents
 BlossomFive - Yedla Sai Bhavani.pdf
+
+# Local user database - never commit
+backend/users.json
